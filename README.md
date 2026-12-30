@@ -10,7 +10,7 @@ Data-oriented 2D mesh deformation pipeline rewritten in Odin with Structure-of-A
 - `core/ffd` — Warp grid pools, quad cell indexing, bilinear forward evaluation (additive, absolute, and post-morph modes), and 2D Newton-Raphson inverse bilinear solving.
 - `core/hierarchy` — Up to 4-layer parent-before-child hierarchy validation (cycles, depth, sort order, binding lengths) and single-pass propagation.
 - `core/pipeline` — Full 4-stage pipeline controller (`reset -> morph -> warp -> marshal GPU output`).
-- `tests/` — Unit tests for parameters, morphing, validation, FFD inverse/forward math, hierarchy propagation, and full pipeline composition.
+- `test/` — Unit tests for parameters, morphing, validation, FFD inverse/forward math, hierarchy propagation, and full pipeline composition.
 - `examples/deform_mesh` — Standalone runnable example animating a morphed quad inside a 2-layer warp hierarchy.
 
 ## Commands
