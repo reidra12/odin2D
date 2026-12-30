@@ -53,6 +53,12 @@ validate_warp_hierarchy :: proc(warps: []ffd.Warp_Grid_Pool) -> (Hierarchy_Error
 		if int(p) >= i {
 			return .Unsorted_Parent, i
 		}
+	}
+
+	for i in 0..<n {
+		if warps[i].parent_warp_index == -1 {
+			continue
+		}
 		if len(warps[i].control_point_bindings) == 0 {
 			return .Missing_Control_Bindings, i
 		}

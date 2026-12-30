@@ -49,7 +49,6 @@ test_hierarchy_validation_rules :: proc(t: ^testing.T) {
 	deep[2].parent_warp_index = 1
 	deep[3].parent_warp_index = 2
 	deep[4].parent_warp_index = 3
-	// Provide dummy length check? Depth check runs before binding checks.
 	err, idx := hierarchy.validate_warp_hierarchy(deep[:])
 	testing.expect_value(t, err, hierarchy.Hierarchy_Error.Max_Depth_Exceeded)
 	testing.expect_value(t, idx, 4)
@@ -69,6 +68,13 @@ test_hierarchy_validation_rules :: proc(t: ^testing.T) {
 	err, idx = hierarchy.validate_warp_hierarchy(unsorted[:])
 	testing.expect_value(t, err, hierarchy.Hierarchy_Error.Unsorted_Parent)
 	testing.expect_value(t, idx, 0)
+
+	missing_bindings: [2]ffd.Warp_Grid_Pool
+	missing_bindings[0].parent_warp_index = -1
+	missing_bindings[1].parent_warp_index = 0
+	err, idx = hierarchy.validate_warp_hierarchy(missing_bindings[:])
+	testing.expect_value(t, err, hierarchy.Hierarchy_Error.Missing_Control_Bindings)
+	testing.expect_value(t, idx, 1)
 }
 
 @(test)

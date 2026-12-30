@@ -1,12 +1,12 @@
 package main
 
 import "core:fmt"
-import "../../core/mesh"
-import "../../core/morph"
-import "../../core/parameters"
-import "../../core/ffd"
-import "../../core/hierarchy"
-import "../../core/pipeline"
+import "../core/mesh"
+import "../core/morph"
+import "../core/parameters"
+import "../core/ffd"
+import "../core/hierarchy"
+import "../core/pipeline"
 
 main :: proc() {
 	// 1. Quad mesh
