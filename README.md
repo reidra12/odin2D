@@ -20,4 +20,7 @@ Run from `mesh2d/`:
 ```sh
 odin run .
 odin run examples/deform_mesh
-odin test test
+
+//test
+odin test test -all-packages
+odin run benchmark -o:speed
